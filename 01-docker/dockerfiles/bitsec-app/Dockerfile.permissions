@@ -1,0 +1,15 @@
+FROM alpine:latest
+
+RUN apk upgrade --no-cache
+
+RUN mkdir /app
+
+RUN adduser -D appuser
+
+RUN chown appuser:appuser /app
+
+WORKDIR /app
+
+USER appuser
+
+CMD ["sleep", "infinity"]

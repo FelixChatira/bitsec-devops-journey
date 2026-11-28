@@ -11,3 +11,14 @@ services:
         command: sleep infinity
         env_file:
             - .env
+
+      database:
+        image: postgres:16
+        container_name: bitsec-compose-db
+        env_file:
+            - .env
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+
+volumes:
+   postgres-data:
