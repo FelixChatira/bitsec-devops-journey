@@ -1,0 +1,11 @@
+FROM alpine:latest
+
+RUN apk add --no-cache curl
+
+RUN adduser -D appuser
+
+WORKDIR /app
+
+USER appuser
+
+CMD ["sleep", "infinity"]
