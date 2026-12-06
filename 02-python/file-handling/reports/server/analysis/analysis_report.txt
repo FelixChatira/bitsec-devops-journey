@@ -1,10 +1,9 @@
 BitSec Server Monitoring Report
 ===============================
-This report was generated at 14:05:58 2026-12-06
+This report was generated at 23:25:06 2026-12-06
 Total server records: 4
 Number of online servers: 3
 Number of offline servers: 1
 Offline servers: ['database-server-01']
 Server availability: 75.0%
-================================
-END OF REPORT
+========= END OF REPORT =======
