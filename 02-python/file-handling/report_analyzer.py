@@ -1,7 +1,7 @@
 from datetime import datetime
 
-def read_server_report():
-	with open("reports/server/daily/server_report.txt", "r") as file:
+def read_server_report(file_path="reports/server/daily/server_report.txt"):
+	with open(file_path, "r") as file:
 		content = file.readlines()
 		servers = []
 		statuses = []
@@ -39,9 +39,9 @@ def calculate_availability(online, total_servers):
 	else:
 		return 0
 	return availability
-def generate_analysis_report(total_servers, online, offline, offline_names, availability):
+def generate_analysis_report(total_servers, online, offline, offline_names, availability, report_path):
 	current_time = datetime.now().strftime("%H:%M:%S %Y-%m-%d")
-	with open("reports/server/analysis/analysis_report.txt", "w") as file:
+	with open(report_path, "w") as file:
 		file.write("BitSec Server Monitoring Report\n")
 		file.write("===============================\n")
 		file.write(f"This report was generated at {current_time}\n")
@@ -56,7 +56,9 @@ def main():
 	total_servers = len(server_records)
 	online, offline, offline_names = analyze_servers(server_records)
 	availability = calculate_availability(online, total_servers)
-	generate_analysis_report(total_servers, online, offline, offline_names, availability)
+	generate_analysis_report(total_servers, online,
+	offline, offline_names, availability, 
+	"reports/server/analysis/analysis_report.txt")
 	print("============================")
 	print("Report successfully created!")
 	print("============================")
