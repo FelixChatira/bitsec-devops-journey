@@ -1,0 +1,6 @@
+.git
+__pycache__
+*.pyc
+test_report_analyzer.py
+directory_manager.py
+report_generator.py
