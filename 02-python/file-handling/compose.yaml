@@ -1,0 +1,24 @@
+services:
+  analyzer:
+    build: .
+    container_name: bitsec-report-analyzer
+
+    # Container lifecycle
+    restart: "no"
+
+    # Filesystem security
+    read_only: true
+
+    # Resource limits
+    mem_limit: 256m
+    cpus: 0.50
+
+    # Linux privilege restrictions
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # Persistent report storage
+    volumes:
+      - ./reports:/app/reports
