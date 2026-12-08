@@ -35,7 +35,7 @@ def analyze_servers(server_records):
 def calculate_availability(online, total_servers):
 	availability = 0
 	if total_servers > 0:
-		availability = online / total_servers * 120
+		availability = online / total_servers * 100
 	else:
 		return 0
 	return availability
